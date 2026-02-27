@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>할일 앱</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 class="title">📝 할일 목록</h1>
+        <p class="subtitle" id="date-display"></p>
+      </header>
+
+      <div class="input-section">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="새 할일을 입력하세요..."
+            maxlength="100"
+          />
+          <button id="add-btn" class="add-btn">추가</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <span class="stat-item">
+          전체 <strong id="total-count">0</strong>
+        </span>
+        <span class="divider">|</span>
+        <span class="stat-item completed-stat">
+          완료 <strong id="done-count">0</strong>
+        </span>
+        <span class="divider">|</span>
+        <span class="stat-item pending-stat">
+          미완료 <strong id="pending-count">0</strong>
+        </span>
+      </div>
+
+      <div class="filter-section">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="pending">미완료</button>
+        <button class="filter-btn" data-filter="completed">완료</button>
+      </div>
+
+      <ul class="todo-list" id="todo-list">
+        <li class="empty-state" id="empty-state">
+          <span class="empty-icon">🌟</span>
+          <p>할일이 없습니다. 새 할일을 추가해보세요!</p>
+        </li>
+      </ul>
+
+      <div class="footer-actions" id="footer-actions" style="display: none">
+        <button id="clear-completed-btn" class="clear-btn">
+          완료된 항목 삭제
+        </button>
+      </div>
+    </div>
+
+    <!-- 수정 모달 -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <h2 class="modal-title">할일 수정</h2>
+        <input
+          type="text"
+          id="edit-input"
+          class="edit-input"
+          maxlength="100"
+        />
+        <div class="modal-actions">
+          <button id="modal-cancel-btn" class="modal-btn cancel-btn">
+            취소
+          </button>
+          <button id="modal-save-btn" class="modal-btn save-btn">저장</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+
